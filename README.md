@@ -56,25 +56,6 @@ Procedures are first-class values and closures are fully supported.
 
 Hygienic macros are not currently implemented. In practice, closures cover most intended use cases. Macro support exists in a lower-level, form-based representation and is designed to be extensible.
 
-## Implementation Overview
-
-At a high level, Bracket is structured as follows:
-
-Source / REPL input
-↓
-Lexer
-↓
-Parser
-↓
-Abstract Syntax Tree
-↓
-Evaluator
-↓
-Result token
-
-Evaluation occurs within an environment that may persist across runs.
-This enables REPL sessions and the ability to import definitions from other `.brkt` files.
-
 ## Getting Started
 
 ### Prerequisites
@@ -149,10 +130,6 @@ Bracket provides an interactive REPL designed for experimentation, learning, and
   - `,ls <[dir]>`: Lists files and directories in the specified directory or the current directory.
   - `,cat <path>`: Prints the contents of the specified file.
 
-- **User-Friendly Feedback**
-  - Typos in identifiers trigger suggestions.
-  - REPL commands and output are consistent and self-descriptive.
-
 #### Example Workflow
 
 ```scheme
@@ -214,11 +191,6 @@ Bracket is designed to be extended.
 - REPL commands follow the same declarative approach.
 
 Extensions do not require changes to the evaluator itself.
-
-## Contributing
-
-Contributions are welcome.
-The project is exploratory in nature, but correctness and clarity are valued. Issues and pull requests should include clear explanations of intent and behavior.
 
 ## License
 
